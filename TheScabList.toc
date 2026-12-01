@@ -1,0 +1,21 @@
+## Interface: 11509, 16001, 20506, 50504, 120105
+## Title: The Scab List
+## Notes: Catches ninja looters in dungeons and raids, and warns you about the ones others caught.
+## Author: OrganicCarrots
+## Version: @project-version@
+## SavedVariables: TheScabListDB
+## OptionalDeps: TheSummonersUnion, TheSummonersUnion_Data
+## X-License: MIT
+## X-Curse-Project-ID: 1833097
+## IconTexture: Interface\Icons\INV_Misc_Bag_10
+## AddonCompartmentFunc: TheScabList_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: TheScabList_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: TheScabList_OnAddonCompartmentLeave
+
+UnionHub.lua
+Core.lua
+Share.lua
+Flags.lua
+Loot.lua
+UI.lua
+Options.lua
