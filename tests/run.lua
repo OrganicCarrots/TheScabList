@@ -66,6 +66,34 @@ test("winning gear you needed but can't use asks about ninja looting", function(
     eq(#popups(), 1, "asked once per item")
 end)
 
+test("item info comes from C_Item when the old global is gone", function()
+    local old = GetItemInfo
+    C_Item = { GetItemInfo = old }
+    GetItemInfo = nil
+    local fine, err = pcall(function()
+        lootGroup()
+        loot(LOOT_ROLL_NEED, "Tanky", M.Link(7720))
+        loot(LOOT_ROLL_WON, "Tanky", M.Link(7720))
+    end)
+    GetItemInfo = old
+    C_Item = nil
+    ok(fine, tostring(err))
+    eq(#popups(), 1, "asked")
+end)
+
+test("no item info at all still reads the link", function()
+    local old = GetItemInfo
+    GetItemInfo = nil
+    local fine, err = pcall(function()
+        lootGroup()
+        loot(LOOT_ROLL_NEED, "Tanky", M.Link(7720))
+        loot(LOOT_ROLL_WON, "Tanky", M.Link(7720))
+    end)
+    GetItemInfo = old
+    ok(fine, tostring(err))
+    eq(#popups(), 0, "no class check without item info")
+end)
+
 test("greed, gear they can use and greens don't ask", function()
     lootGroup()
     loot(LOOT_ROLL_NEED, "Sneaky", M.Link(1482))

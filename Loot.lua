@@ -73,7 +73,9 @@ end
 local function itemInfo(link)
     local id = tonumber(link:match("item:(%d+)"))
     if not id then return nil end
-    local name, _, quality, _, _, _, subType, _, equipLoc, _, _, classID, subclassID, bindType = GetItemInfo(link)
+    local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    local name, _, quality, _, _, _, subType, _, equipLoc, _, _, classID, subclassID, bindType
+    if get then name, _, quality, _, _, _, subType, _, equipLoc, _, _, classID, subclassID, bindType = get(link) end
     local color = link:match("|c%x%x(%x%x%x%x%x%x)")
     return {
         id = id, name = name or link:match("%[(.-)%]") or ("item " .. id), link = link,
